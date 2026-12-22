@@ -1,0 +1,36 @@
+# ── AI Video Assistant ── requirements.txt ────────────────────────────────────
+# Python >= 3.10 recommended
+# Install:  pip install -r requirements.txt
+# Also needed (not a pip package): the FFmpeg binary must be installed and on PATH.
+
+# ── Audio / video acquisition ─────────────────────────────────────────────────
+yt-dlp>=2024.4.9                  # Download audio from YouTube URLs
+pydub>=0.25.1                     # Audio chunking / format conversion
+
+audioop-lts; python_version >= "3.13"  # pydub needs this on 3.13+
+
+# ── Speech-to-text (local Whisper) ────────────────────────────────────────────
+openai-whisper>=20231117          # Runs locally; used for english
+torch>=2.2.0                      # PyTorch backend for Whisper
+
+# ── Hinglish support ────────────────────────────────────────────
+requests>=2.32.0                  # HTTP calls (Sarvam AI, Groq model listing)
+
+# ── LLM orchestration: LangChain + Groq ───────────────────────────────────────
+langchain-core>=0.2.0
+langchain-community>=0.2.0
+langchain-text-splitters>=0.2.0   # RecursiveCharacterTextSplitter (imported directly)
+langchain-groq>=0.2.0             # Groq chat models
+
+# ── RAG pipeline ──────────────────────────────────────────────────────────────
+chromadb>=0.5.0                   # Local vector store
+langchain-chroma>=0.2.0
+sentence-transformers>=3.0.0      # Local embedding models
+langchain-huggingface>=0.1.0
+
+# ── UI ────────────────────────────────────────────────────────────────────────
+streamlit>=1.35.0                 # st.status, st.chat_input, bordered containers
+watchdog>=4.0.0                   # Faster Streamlit hot-reload
+
+# ── Utilities ─────────────────────────────────────────────────────────────────
+python-dotenv>=1.0.0              # Load API keys from .env
